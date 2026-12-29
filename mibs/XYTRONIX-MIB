@@ -1,0 +1,266 @@
+XYTRONIX-MIB DEFINITIONS ::= BEGIN
+
+IMPORTS
+        enterprises
+                FROM RFC1155-SMI
+        OBJECT-TYPE
+                FROM RFC-1212
+        DisplayString
+                FROM RFC1213-MIB
+        TRAP-TYPE
+        		FROM RFC-1215;
+
+xytronix          OBJECT IDENTIFIER ::= {enterprises 30586}
+x401              OBJECT IDENTIFIER ::= {xytronix 62}
+
+io                OBJECT IDENTIFIER ::= {x401 0}
+pulseTimer        OBJECT IDENTIFIER ::= {x401 1}
+counter           OBJECT IDENTIFIER ::= {x401 2}
+onTimer           OBJECT IDENTIFIER ::= {x401 3}
+totalOnTimer      OBJECT IDENTIFIER ::= {x401 4}
+frequency         OBJECT IDENTIFIER ::= {x401 5}
+
+
+digitalInput1 OBJECT-TYPE
+  SYNTAX  DisplayString
+  ACCESS  read-only
+  STATUS  mandatory
+  DESCRIPTION
+		"Digital Input 1"
+  ::= {io 1}
+
+
+digitalInput2 OBJECT-TYPE
+  SYNTAX  DisplayString
+  ACCESS  read-only
+  STATUS  mandatory
+  DESCRIPTION
+		"Digital Input 2"
+  ::= {io 2}
+
+
+relay1 OBJECT-TYPE
+  SYNTAX  DisplayString
+  ACCESS  read-write
+  STATUS  mandatory
+  DESCRIPTION
+		"Relay 1"
+  ::= {io 3}
+
+
+relay2 OBJECT-TYPE
+  SYNTAX  DisplayString
+  ACCESS  read-write
+  STATUS  mandatory
+  DESCRIPTION
+		"Relay 2"
+  ::= {io 4}
+
+
+vin OBJECT-TYPE
+  SYNTAX  DisplayString
+  ACCESS  read-only
+  STATUS  mandatory
+  DESCRIPTION
+		"Vin"
+  ::= {io 5}
+
+
+register1 OBJECT-TYPE
+  SYNTAX  DisplayString
+  ACCESS  read-write
+  STATUS  mandatory
+  DESCRIPTION
+		"Register 1"
+  ::= {io 6}
+
+
+relay1PulseTimer OBJECT-TYPE
+  SYNTAX  DisplayString
+  ACCESS  read-write
+  STATUS  mandatory
+  DESCRIPTION
+		"Relay 1 Pulse Timer"
+  ::= {pulseTimer 3}
+
+
+relay2PulseTimer OBJECT-TYPE
+  SYNTAX  DisplayString
+  ACCESS  read-write
+  STATUS  mandatory
+  DESCRIPTION
+		"Relay 2 Pulse Timer"
+  ::= {pulseTimer 4}
+
+
+digitalInput1Counter OBJECT-TYPE
+  SYNTAX  DisplayString
+  ACCESS  read-write
+  STATUS  mandatory
+  DESCRIPTION
+		"Digital Input 1 Counter"
+  ::= {counter 1}
+
+
+digitalInput2Counter OBJECT-TYPE
+  SYNTAX  DisplayString
+  ACCESS  read-write
+  STATUS  mandatory
+  DESCRIPTION
+		"Digital Input 2 Counter"
+  ::= {counter 2}
+
+
+digitalInput1OnTimer OBJECT-TYPE
+  SYNTAX  DisplayString
+  ACCESS  read-only
+  STATUS  mandatory
+  DESCRIPTION
+		"Digital Input 1 On Timer"
+  ::= {onTimer 1}
+
+
+digitalInput2OnTimer OBJECT-TYPE
+  SYNTAX  DisplayString
+  ACCESS  read-only
+  STATUS  mandatory
+  DESCRIPTION
+		"Digital Input 2 On Timer"
+  ::= {onTimer 2}
+
+
+digitalInput1TotalOnTimer OBJECT-TYPE
+  SYNTAX  DisplayString
+  ACCESS  read-write
+  STATUS  mandatory
+  DESCRIPTION
+		"Digital Input 1 Total On Timer"
+  ::= {totalOnTimer 1}
+
+
+digitalInput2TotalOnTimer OBJECT-TYPE
+  SYNTAX  DisplayString
+  ACCESS  read-write
+  STATUS  mandatory
+  DESCRIPTION
+		"Digital Input 2 Total On Timer"
+  ::= {totalOnTimer 2}
+
+
+digitalInput1Frequency OBJECT-TYPE
+  SYNTAX  DisplayString
+  ACCESS  read-only
+  STATUS  mandatory
+  DESCRIPTION
+		"Digital Input 1 Frequency"
+  ::= {frequency 1}
+
+
+digitalInput2Frequency OBJECT-TYPE
+  SYNTAX  DisplayString
+  ACCESS  read-only
+  STATUS  mandatory
+  DESCRIPTION
+		"Digital Input 2 Frequency"
+  ::= {frequency 2}
+
+
+digitalInput1Trap TRAP-TYPE
+  ENTERPRISE xytronix
+  DESCRIPTION
+		"Digital Input 1"
+  ::= 4096
+
+
+digitalInput2Trap TRAP-TYPE
+  ENTERPRISE xytronix
+  DESCRIPTION
+		"Digital Input 2"
+  ::= 4097
+
+
+relay1Trap TRAP-TYPE
+  ENTERPRISE xytronix
+  DESCRIPTION
+		"Relay 1"
+  ::= 4098
+
+
+relay2Trap TRAP-TYPE
+  ENTERPRISE xytronix
+  DESCRIPTION
+		"Relay 2"
+  ::= 4099
+
+
+vinTrap TRAP-TYPE
+  ENTERPRISE xytronix
+  DESCRIPTION
+		"Vin"
+  ::= 4100
+
+
+register1Trap TRAP-TYPE
+  ENTERPRISE xytronix
+  DESCRIPTION
+		"Register 1"
+  ::= 4101
+
+
+digitalInput1CounterTrap TRAP-TYPE
+  ENTERPRISE xytronix
+  DESCRIPTION
+		"Digital Input 1 Counter"
+  ::= 5120
+
+
+digitalInput2CounterTrap TRAP-TYPE
+  ENTERPRISE xytronix
+  DESCRIPTION
+		"Digital Input 2 Counter"
+  ::= 5121
+
+
+digitalInput1OnTimerTrap TRAP-TYPE
+  ENTERPRISE xytronix
+  DESCRIPTION
+		"Digital Input 1 On Timer"
+  ::= 5632
+
+
+digitalInput2OnTimerTrap TRAP-TYPE
+  ENTERPRISE xytronix
+  DESCRIPTION
+		"Digital Input 2 On Timer"
+  ::= 5633
+
+
+digitalInput1TotalOnTimerTrap TRAP-TYPE
+  ENTERPRISE xytronix
+  DESCRIPTION
+		"Digital Input 1 Total On Timer"
+  ::= 6144
+
+
+digitalInput2TotalOnTimerTrap TRAP-TYPE
+  ENTERPRISE xytronix
+  DESCRIPTION
+		"Digital Input 2 Total On Timer"
+  ::= 6145
+
+
+digitalInput1FrequencyTrap TRAP-TYPE
+  ENTERPRISE xytronix
+  DESCRIPTION
+		"Digital Input 1 Frequency"
+  ::= 6656
+
+
+digitalInput2FrequencyTrap TRAP-TYPE
+  ENTERPRISE xytronix
+  DESCRIPTION
+		"Digital Input 2 Frequency"
+  ::= 6657
+
+
+END
