@@ -146,13 +146,13 @@
             {
               powernet-mib =
                 let
-                  version = "4.6.0";
+                  version = "4.6.2";
                   shortVersion = builtins.replaceStrings [ "." ] [ "" ] version;
                 in
                 {
                   mibname = "PowerNet-MIB";
                   url = "https://download.schneider-electric.com/files?p_Doc_Ref=APC_POWERNETMIB_EN&p_enDocType=Firmware&p_File_Name=powernet${shortVersion}.mib";
-                  hash = "sha256-XU0ORHA3gILD3+snl9gZONRhvm6Kni9ZACyTVks0fgA=";
+                  hash = "sha256-xDu9XARMjvHXnCTOIzPb7cB049CY+BmmBlq7BUvuRu0=";
                   # APC SRT NMCs index upsHighPrecBatteryPackTable with three
                   # components, not the MIB's two, so rows collide and
                   # snmp_exporter fails the whole scrape. From
@@ -167,7 +167,7 @@
               ianaiftype-mib = {
                 mibname = "IANA-IFTYPE-MIB";
                 url = "https://www.iana.org/assignments/ianaiftype-mib/ianaiftype-mib";
-                hash = "sha256-xnYZLtxJLrBow6onVZkcNMBh4QPd0S5mU3lbOBO4Klk=";
+                hash = "sha256-F7TQLpmOoCPeofuF6+c9Ze1E38cYDf/ChqFflW1s7C8=";
               };
               ianaprinter-mib = {
                 mibname = "IANA-PRINTER-MIB";
@@ -448,7 +448,7 @@
       apps = forAllSystems (
         pkgs:
         let
-          generate = pkgs.writeScriptBin "generate" ''
+          generate = pkgs.writeShellScriptBin "generate" ''
             export MIBDIRS=${pkgs.lib.concatStringsSep ":" (map (mib: "${mib}/share/snmp/mibs") (mib-packages pkgs))}
             ${pkgs.prometheus-snmp-exporter}/bin/generator generate --log.level=info "$@"
           '';
